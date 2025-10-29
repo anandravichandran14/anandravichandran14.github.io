@@ -1,0 +1,50 @@
+---
+layout: none
+title: Realtime Message Board
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ page.title }}</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>📢 Public Message Board</h1>
+      <p class="subtitle">Post messages in real-time — powered by Firebase + GitHub Pages</p>
+    </header>
+
+    <section class="composer card">
+      <form id="messageForm" autocomplete="off">
+        <input id="name" type="text" placeholder="Your name" maxlength="40" required>
+        <textarea id="message" placeholder="Write a message..." maxlength="500" required></textarea>
+        <div class="controls">
+          <small class="hint">Be kind — messages are public.</small>
+          <button id="sendBtn" type="submit">Post Message</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Messages</h2>
+      <div id="messages" class="messages-list"></div>
+    </section>
+
+    <footer class="footer card">
+      <small>Hosted on GitHub Pages · Built with Jekyll + Firebase</small>
+    </footer>
+  </main>
+
+  <!-- Firebase libs (Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js"></script>
+
+  <!-- Paste your firebaseConfig into assets/js/firebase-config.js (see README) -->
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
